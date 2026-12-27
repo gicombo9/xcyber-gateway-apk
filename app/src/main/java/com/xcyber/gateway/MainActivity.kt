@@ -138,7 +138,7 @@ class MainActivity : AppCompatActivity() {
                         ViewGroup.LayoutParams.MATCH_PARENT
                     )
                 )
-                setImmersive(true)
+                setFullscreenBars(true)
             }
 
             override fun onHideCustomView() {
@@ -149,7 +149,7 @@ class MainActivity : AppCompatActivity() {
                 customViewCallback = null
                 swipeRefresh.visibility = View.VISIBLE
                 menuBtn.visibility = View.VISIBLE
-                setImmersive(false)
+                setFullscreenBars(false)
             }
 
             override fun onShowFileChooser(
@@ -309,7 +309,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     @Suppress("DEPRECATION")
-    private fun setImmersive(enabled: Boolean) {
+    private fun setFullscreenBars(enabled: Boolean) {
         if (enabled) {
             window.decorView.systemUiVisibility = (
                 View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
